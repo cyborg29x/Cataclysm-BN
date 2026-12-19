@@ -24,7 +24,7 @@ template <typename T> static auto round_up(T n, T m) -> T {
 static auto use_texture_streaming() -> bool {
     static std::unordered_map<std::string, bool> auto_values = {
         {SDL_SOFTWARE_RENDERER, false},
-        {SDL_GPU_RENDERER, true},
+        {"gpu", true},
     };
     const auto& r = get_sdl_renderer();
     const auto renderer = SDL_GetRendererName(r.get());

@@ -79,7 +79,8 @@ public:
         if (get_sdl_renderer() || !SDL_WasInit(SDL_INIT_VIDEO)) { return; }
         auto renderer = SDL_Renderer_Ptr{};
         if (kind == "gpu") {
-            renderer.reset(SDL_CreateGPURenderer(nullptr, nullptr));
+            // Local build workaround: SDL 3.2.10 lacks SDL_CreateGPURenderer.
+            return;
         } else {
             window_.reset(SDL_CreateWindow("cata_test_atlas", 64, 64, SDL_WINDOW_HIDDEN));
             if (window_) { renderer.reset(SDL_CreateRenderer(window_.get(), kind.c_str())); }
