@@ -401,14 +401,14 @@ TEST_CASE("dimension prefix queries preserve literal prefix boundaries", "[world
             nullptr, nullptr, nullptr)
         == SQLITE_OK);
     const auto exists = sqlite_prefix_operation::exists;
-    CHECK(query_sqlite_file_prefix(db, "dimensions/pocket_1%/", exists) == SQLITE_ROW);
-    CHECK(query_sqlite_file_prefix(db, "dimensions/pocket_1%/", sqlite_prefix_operation::erase)
-          == SQLITE_DONE);
+    CHECK( ( query_sqlite_file_prefix(db, "dimensions/pocket_1%/", exists) == SQLITE_ROW ) );
+    CHECK( ( query_sqlite_file_prefix(db, "dimensions/pocket_1%/", sqlite_prefix_operation::erase)
+          == SQLITE_DONE ) );
     CHECK(sqlite3_changes(db) == 2);
-    CHECK(query_sqlite_file_prefix(db, "dimensions/pocket_1%/", exists) == SQLITE_DONE);
-    CHECK(query_sqlite_file_prefix(db, "dimensions/pocket_1%_extra/", exists) == SQLITE_ROW);
-    CHECK(query_sqlite_file_prefix(db, "dimensions/pocketX1other/", exists) == SQLITE_ROW);
-    CHECK(query_sqlite_file_prefix(db, "", exists) == SQLITE_ROW);
+    CHECK( ( query_sqlite_file_prefix(db, "dimensions/pocket_1%/", exists) == SQLITE_DONE ) );
+    CHECK( ( query_sqlite_file_prefix(db, "dimensions/pocket_1%_extra/", exists) == SQLITE_ROW ) );
+    CHECK( ( query_sqlite_file_prefix(db, "dimensions/pocketX1other/", exists) == SQLITE_ROW ) );
+    CHECK( ( query_sqlite_file_prefix(db, "", exists) == SQLITE_ROW ) );
     CHECK(sqlite3_next_stmt(db, nullptr) == nullptr);
 }
 
