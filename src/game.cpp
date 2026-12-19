@@ -7592,6 +7592,7 @@ auto game::critter_at( const tripoint_abs_ms &p, bool allow_hallucination ) cons
 }
 
 template const monster *game::critter_at<monster>( const tripoint_bub_ms &, bool ) const;
+template monster *game::critter_at<monster>( const tripoint_bub_ms &, bool );
 template const npc *game::critter_at<npc>( const tripoint_bub_ms &, bool ) const;
 template const player *game::critter_at<player>( const tripoint_bub_ms &, bool ) const;
 template const avatar *game::critter_at<avatar>( const tripoint_bub_ms &, bool ) const;
