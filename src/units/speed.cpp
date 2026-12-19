@@ -17,7 +17,7 @@ auto operator<<(std::ostream& o, speed_in_meters_per_second_tag) -> std::ostream
     return o << "m/s";
 }
 
-const auto speed_units = std::vector<std::pair<std::string, speed>>{
+const std::vector<std::pair<std::string, speed>> speed_units = std::vector<std::pair<std::string, speed>>{
     {"m/s", from_meters_per_second(1.0)},
     {"km/h", from_meters_per_second(1.0 / 3.6)},
 };
